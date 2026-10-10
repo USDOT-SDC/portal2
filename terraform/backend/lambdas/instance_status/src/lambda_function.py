@@ -35,5 +35,5 @@ def lambda_handler(event, context):
                 'Access-Control-Allow-Methods': 'OPTIONS,POST,GET',
                 'Content-Type': 'text/plain'
         }, 
-        'body':json.dumps({'Status':response})
+        'body':json.dumps({'Status':response}, default=str)
     }
