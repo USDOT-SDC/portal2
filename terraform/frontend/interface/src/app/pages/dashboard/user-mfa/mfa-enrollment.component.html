@@ -1,0 +1,59 @@
+@if (enabled) {
+  <div id="my-mfa">
+    <h3> Workstation One-Time Password <sup><i class="fa-solid fa-circle-info" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="Signing in to an SDC workstation requires a one-time password from an authenticator app. Set it up here once; contact SDC support if you need to reset it."></i></sup> </h3>
+    <hr>
+
+    <div class="mfa-wrapper">
+      @switch (state) {
+
+        @case ('idle') {
+          <p>Set up an authenticator app (for example Microsoft Authenticator or Google Authenticator) to generate the one-time password used when signing in to your workstation.</p>
+          <button class="btn btn-primary" type="button" (click)="begin()"><i class="fa-solid fa-key me-2"></i>Set up one-time password</button>
+        }
+
+        @case ('starting') {
+          <p class="m-0"><i class="fa-solid fa-circle-notch fa-spin me-2"></i>Starting enrollment...</p>
+        }
+
+        @case ('scan') {
+          <p>Scan this QR code with your authenticator app, or add the secret manually. Then enter the one-time password it shows to confirm.</p>
+          @if (qr_src) {
+            <img class="mfa-qr mb-3" [src]="qr_src" alt="One-time password QR code">
+          }
+          <p><strong>Secret:</strong> <code class="mfa-secret">{{ secret }}</code></p>
+          <form (ngSubmit)="confirm()">
+            <div class="input-group mfa-otp-group mb-2">
+              <input type="text" class="form-control" name="otp" placeholder="One-time password" inputmode="numeric" autocomplete="one-time-code" required [(ngModel)]="otp">
+              <button class="btn btn-primary" type="submit" [disabled]="!otp.trim()">Confirm</button>
+              <button class="btn btn-outline-secondary" type="button" (click)="cancel()">Cancel</button>
+            </div>
+          </form>
+          @if (message) {
+            <p class="text-danger m-0">{{ message }}</p>
+          }
+        }
+
+        @case ('confirming') {
+          <p class="m-0"><i class="fa-solid fa-circle-notch fa-spin me-2"></i>Confirming...</p>
+        }
+
+        @case ('done') {
+          <p class="text-success m-0"><i class="fa-solid fa-circle-check me-2"></i>Your one-time password is now active. You can use it to sign in to your workstation.</p>
+        }
+
+        @case ('already_enrolled') {
+          <p class="m-0"><i class="fa-solid fa-circle-check me-2"></i>You already have an active one-time password. Contact SDC support if you need to reset it.</p>
+        }
+
+        @case ('locked') {
+          <p class="text-danger m-0">Too many attempts. Contact SDC support to reset your enrollment.</p>
+        }
+
+        @case ('error') {
+          <p class="text-danger">{{ message }}</p>
+          <button class="btn btn-outline-secondary" type="button" (click)="cancel()">Back</button>
+        }
+      }
+    </div>
+  </div>
+}

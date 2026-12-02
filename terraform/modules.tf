@@ -23,4 +23,6 @@ module "fe" {
     }
     cognito = module.be.cognito
   }
+  # Host and path only (no scheme), matching the other resource_urls.
+  mfa_enroll_api_url = trimprefix(data.terraform_remote_state.mfa.outputs.enroll_api_url, "https://")
 }

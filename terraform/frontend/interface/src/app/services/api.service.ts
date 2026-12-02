@@ -85,4 +85,21 @@ export class ApiService {
   }
   /* ================== :: LOGIN SYNC SERVICES :: ================== */
   /* ================== :: =================== :: ================== */
+
+
+  /* ================== :: ============================ :: ================== */
+  /* ================== :: MFA (ONE-TIME PASSWORD) ENROLL :: ================ */
+  // Separate API owned by the MFA repository. API Gateway's Cognito authorizer
+  // validates the ID token in auth_header; the username comes from the token.
+  private MFA_ENROLL_URI: string = `https://${environment.resource_urls.mfa_enroll_api}`;
+
+  public get mfa_enroll_enabled(): boolean { return !!environment.resource_urls.mfa_enroll_api; }
+
+  // Start enrollment. Returns { secret, qr_png_base64 }; 409 if already enrolled.
+  public mfa_enroll_begin(): Observable<any> { return this.http.post(`${this.MFA_ENROLL_URI}/begin`, {}, { headers: this.auth_header }); }
+
+  // Confirm enrollment with a code from the authenticator app. 403 on a wrong code, 429 when locked out.
+  public mfa_enroll_confirm(otp: string): Observable<any> { return this.http.post(`${this.MFA_ENROLL_URI}/confirm`, { otp }, { headers: this.auth_header }); }
+  /* ================== :: MFA (ONE-TIME PASSWORD) ENROLL :: ================ */
+  /* ================== :: ============================ :: ================== */
 }

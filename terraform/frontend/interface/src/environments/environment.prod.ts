@@ -8,6 +8,8 @@ export const environment = {
     portal_api: 'portal-api.sdc.dot.gov/v1',
     guacamole: 'guacamole.sdc.dot.gov',
     sftp: 'sftp.sdc.dot.gov',
+    // Set from the MFA repo's enroll_api_url output once it is deployed to prod.
+    mfa_enroll_api: '',
   },
 
   auth_config: {
