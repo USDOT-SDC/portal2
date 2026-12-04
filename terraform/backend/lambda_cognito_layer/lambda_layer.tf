@@ -37,12 +37,16 @@ data "archive_file" "deployment_package" {
   type        = "zip"
   source_dir  = local.src_path
   output_path = "${path.module}/deployment/package.zip"
-  excludes = setunion(
-    fileset("${path.module}/src/", ".venv/**/*"),
-    fileset("${path.module}/src/", "**/__pycache__/**/*"),
-    fileset("${path.module}/src/", "**/*.dist-info/**/*"),
-    fileset("${path.module}/src/", "**/.mark"),
-  )
+  # Glob patterns, matched by the archive provider (>= 2.5.0) while it zips.
+  # Do not wrap these in fileset(): pip_install rewrites src/ during apply, so
+  # fileset() would return a different list than it did at plan time and fail
+  # with "function returned an inconsistent result".
+  excludes = [
+    ".venv/**/*",
+    "**/__pycache__/**/*",
+    "**/*.dist-info/**/*",
+    "**/.mark",
+  ]
   depends_on = [terraform_data.pip_install]
 }
 
