@@ -109,7 +109,7 @@ provider "registry.terraform.io/hashicorp/time" {
 
 provider "registry.terraform.io/metio/git" {
   version     = "2026.11.28"
-  constraints = "~> 2026.0"
+  constraints = "2026.11.28"
   hashes = [
     "h1:sOznB/LlZFlQpGK/b6xXpQ0YaiTe0phVjHU7xhholIg=",
     "zh:0229f15d24ad62a0846e20963dc571ca799ec641989dbecfad11df1d5f12f7f6",
