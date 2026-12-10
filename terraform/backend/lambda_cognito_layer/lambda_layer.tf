@@ -29,7 +29,7 @@ resource "terraform_data" "pip_install" {
   }
 
   provisioner "local-exec" {
-    command = "pip install --platform manylinux2014_x86_64 --only-binary=:all: --no-binary=:none: --implementation cp --python-version ${local.runtime_version} --upgrade -t ${local.packages_path} -r ${path.module}\\requirements.txt"
+    command = "uv pip install --python-platform x86_64-manylinux2014 --only-binary=:all: --no-binary=:none: --python-version ${local.runtime_version} --upgrade -t ${local.packages_path} -r ${path.module}\\requirements.txt"
   }
 }
 
