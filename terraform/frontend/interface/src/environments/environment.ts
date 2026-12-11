@@ -8,6 +8,7 @@ export const environment = {
     portal_api: 'portal-api.sdc-dev.dot.gov/v1',
     guacamole: 'guacamole.sdc-dev.dot.gov',
     sftp: 'sftp.sdc-dev.dot.gov',
+    mfa_enroll_api: 'jeq688wnpf.execute-api.us-east-1.amazonaws.com/dev/enroll',
   },
 
   auth_config: {

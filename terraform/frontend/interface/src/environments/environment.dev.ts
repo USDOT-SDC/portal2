@@ -1,13 +1,14 @@
 export const environment = {
   production: false,
   stage: 'dev',
-  build: '2.2.3',
-  buildDateTime: '2026-08-25 16:00 EST',
+  build: '2.2.4',
+  buildDateTime: '2026-12-11 13:05 EST',
   resource_urls: {
     portal: 'portal.sdc-dev.dot.gov',
     portal_api: 'portal-api.sdc-dev.dot.gov/v1',
     guacamole: 'guacamole.sdc-dev.dot.gov',
     sftp: 'sftp.sdc-dev.dot.gov',
+    mfa_enroll_api: 'jeq688wnpf.execute-api.us-east-1.amazonaws.com/dev/enroll',
   },
 
   auth_config: {

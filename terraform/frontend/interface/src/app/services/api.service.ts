@@ -85,4 +85,16 @@ export class ApiService {
   }
   /* ================== :: LOGIN SYNC SERVICES :: ================== */
   /* ================== :: =================== :: ================== */
+
+
+  /* ================== :: MFA ENROLLMENT :: ================== */
+  // API owned by the MFA repository. Its Cognito authorizer checks the ID token in auth_header.
+  private MFA_ENROLL_URI: string = `https://${environment.resource_urls.mfa_enroll_api}`;
+
+  // False when no URL is configured (e.g. before the MFA API is deployed); hides the enrollment section.
+  public get mfa_enroll_enabled(): boolean { return !!environment.resource_urls.mfa_enroll_api; }
+
+  public mfa_enroll_begin(): Observable<any> { return this.http.post(`${this.MFA_ENROLL_URI}/begin`, {}, { headers: this.auth_header }); }
+
+  public mfa_enroll_confirm(otp: string): Observable<any> { return this.http.post(`${this.MFA_ENROLL_URI}/confirm`, { otp }, { headers: this.auth_header }); }
 }

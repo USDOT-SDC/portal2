@@ -1,0 +1,16 @@
+@if (api.mfa_enroll_enabled) {
+  <h3>Workstation One-Time Password</h3>
+  <hr>
+  @if (!secret) {
+    <button type="button" (click)="begin()">Set up one-time password</button>
+  } @else {
+    <p>Scan this QR code with your authenticator app, then enter a one-time password to confirm.</p>
+    <img [src]="'data:image/png;base64,' + qr" alt="QR code">
+    <p>Secret: <code>{{ secret }}</code></p>
+    <form (ngSubmit)="confirm()">
+      <input type="text" name="otp" [(ngModel)]="otp" required>
+      <button type="submit">Confirm</button>
+    </form>
+  }
+  <p>{{ message }}</p>
+}
