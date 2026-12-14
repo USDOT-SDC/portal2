@@ -22,6 +22,7 @@ data "template_file" "environment_ts" {
     portal_api_url          = var.backend.resource_urls.portal_api
     guacamole_url           = var.backend.resource_urls.guacamole
     sftp_url                = var.backend.resource_urls.sftp
+    mfa_enroll_api_url      = var.mfa_enroll_api_url
     user_pool_id            = var.backend.cognito.user_pool.id
     user_pool_domain        = var.backend.cognito.user_pool.domain
     user_pool_client_id     = var.backend.cognito.user_pool.client.id

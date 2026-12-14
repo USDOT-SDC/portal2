@@ -8,6 +8,7 @@ export const environment = {
     portal_api: '${portal_api_url}',
     guacamole: '${guacamole_url}',
     sftp: '${sftp_url}',
+    mfa_enroll_api: '${mfa_enroll_api_url}',
   },
 
   auth_config: {

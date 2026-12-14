@@ -22,6 +22,7 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { WorkstationsComponent } from './pages/dashboard/user-workstations/workstations.component';
 import { DatasetsComponent } from './pages/dashboard/user-datasets/datasets.component';
 import { DashboardFaqComponent } from './pages/dashboard/dashboard-faq/dashboard-faq.component';
+import { MfaEnrollmentComponent } from './pages/dashboard/user-mfa/mfa-enrollment.component';
 
 // Utility Pages
 import { ErrorComponent } from './pages/error/error.component';
@@ -53,6 +54,7 @@ import { AuthConfigModule } from './auth/auth-config.module';
         DashboardComponent,
         DashboardFaqComponent,
         WorkstationsComponent,
+        MfaEnrollmentComponent,
         DatasetsComponent,
         ErrorComponent,
         FileUploadComponent,
