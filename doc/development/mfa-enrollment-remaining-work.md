@@ -1,13 +1,28 @@
 # Workstation one-time password enrollment: remaining work
 
-This document lists what is left before the portal's "Workstation One-Time
-Password" section works for users, in dev and in prod.
+> **2026-12-18 update:** the enrollment API (enroll_begin, enroll_confirm,
+> enroll_web, and the DynamoDB table) has moved into this repo. See
+> `terraform/backend/mfa_provision_lambda.tf`, `mfa_api.tf`, `mfa_dynamodb.tf`
+> and `mfa_iam.tf`. The mfa repo now owns only the `authorize` Lambda (which
+> answers "is this user's one-time password correct?" at login), reading the
+> DynamoDB table's ARN from this repo's remote state. The routes are
+> `POST /mfa/enroll/begin` and `POST /mfa/enroll/confirm` on this backend's
+> own API Gateway, behind the same Cognito authorizer as the rest of the
+> portal API — there is no separate API Gateway for enrollment anymore. Much
+> of the "remaining work" below (applying the mfa repo, the separate
+> `mfa_enroll_api` wiring) is superseded; what's left is simply to apply both
+> repos. **Apply mfa first** (it destroys its copies of the Lambdas/table) so
+> those names are free before this repo creates them under the same names,
+> then apply this repo (which creates the table/Lambdas/routes).
 
-## Background
+This document otherwise lists what is left before the portal's "Workstation
+One-Time Password" section works for users, in dev and in prod.
+
+## Background (historical; see update above)
 
 Users enroll the one-time password (TOTP) they need to sign in to SDC
-workstations. The enrollment API lives in the **mfa** repository; the portal
-only provides the page.
+workstations. The enrollment API lived in the **mfa** repository; the portal
+only provided the page.
 
 - **API (mfa repo):** the `dev-mfa-enroll-web` API Gateway. It has two new
   routes, `POST /enroll/begin` and `POST /enroll/confirm`. API Gateway's

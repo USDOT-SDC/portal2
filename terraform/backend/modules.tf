@@ -274,7 +274,7 @@ module "cognito" {
   }
   fqdn = var.fqdn
   route_53 = {
-    zone = { 
+    zone = {
       public = data.aws_route53_zone.public
     }
   }
@@ -293,6 +293,13 @@ module "lambda_cognito_layer" {
   module_name = "Lambda Layer, lambda_cognito_layer"
   module_slug = "layer-lambda-cognito-layer"
   source      = "./lambda_cognito_layer"
+  common      = var.common
+}
+
+module "mfa_lambda_layer" {
+  module_name = "Lambda Layer, mfa_lambda_layer"
+  module_slug = "layer-mfa-lambda-layer"
+  source      = "./mfa_lambda_layer"
   common      = var.common
 }
 

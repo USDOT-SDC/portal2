@@ -23,7 +23,7 @@
 # ---------------------------------------------------------------------------
 
 resource "aws_dynamodb_table" "mfa_totp" {
-  name         = "${local.env}-mfa-totp"
+  name         = "${var.common.environment}-mfa-totp"
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "username"
 
@@ -32,11 +32,8 @@ resource "aws_dynamodb_table" "mfa_totp" {
     type = "S"
   }
 
-  tags = merge(
-    var.global_tags
-  )
+  tags = local.common_tags
 }
 
-output "mfa_totp_table_name" {
-  value = aws_dynamodb_table.mfa_totp.name
-}
+# Output "mfa_totp_table" (read by the mfa repo's authorize Lambda via remote
+# state, since the table now lives here) lives in outputs.tf.

@@ -1,12 +1,12 @@
 """Web-based TOTP enrollment.
 
-JSON API (resources "/enroll/begin" and "/enroll/confirm")
-------------------------------------------------------------
+JSON API (resources "/mfa/enroll/begin" and "/mfa/enroll/confirm")
+--------------------------------------------------------------------
 Called by the SDC portal (browser JavaScript) with
 "Authorization: <Cognito ID token>". Both routes are POST:
 
-  POST /enroll/begin    -> starts enrollment; returns {secret, qr_png_base64}.
-  POST /enroll/confirm  -> body {"otp": "123456"}; confirms enrollment.
+  POST /mfa/enroll/begin    -> starts enrollment; returns {secret, qr_png_base64}.
+  POST /mfa/enroll/confirm  -> body {"otp": "123456"}; confirms enrollment.
 
 Authentication is NOT done here. API Gateway's built-in Cognito User Pools
 authorizer validates the ID token (signature, expiry, issuer, audience) before
@@ -34,9 +34,9 @@ FN_ENROLL_CONFIRM = os.environ.get("FN_ENROLL_CONFIRM", "dev-mfa-enroll-confirm"
 # also sets this header on its own 4xx/5xx responses; see api_enroll_web.tf.
 ALLOWED_ORIGIN = os.environ.get("ALLOWED_ORIGIN", "")
 
-# API Gateway resource paths for the JSON API (see api_enroll_web.tf).
-API_BEGIN_RESOURCE = "/enroll/begin"
-API_CONFIRM_RESOURCE = "/enroll/confirm"
+# API Gateway resource paths for the JSON API (see ../../mfa_api.tf).
+API_BEGIN_RESOURCE = "/mfa/enroll/begin"
+API_CONFIRM_RESOURCE = "/mfa/enroll/confirm"
 
 lambda_client = boto3.client("lambda", region_name=os.environ["AWS_REGION"])
 

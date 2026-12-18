@@ -20,3 +20,11 @@ output "api_gateway_deployment_hash_map" {
 output "cognito" {
   value = module.cognito.cognito
 }
+
+# Read by the mfa repo's authorize Lambda via remote state; see mfa_dynamodb.tf.
+output "mfa_totp_table" {
+  value = {
+    name = aws_dynamodb_table.mfa_totp.name
+    arn  = aws_dynamodb_table.mfa_totp.arn
+  }
+}
