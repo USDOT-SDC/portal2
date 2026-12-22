@@ -26,6 +26,14 @@ import boto3
 logger = logging.getLogger()
 logger.setLevel(os.environ.get("LOG_LEVEL", "INFO"))
 
+# boto3/botocore log full request parameters and response bodies at DEBUG --
+# including the secret/QR PNG in enroll_begin's invoke response, relayed
+# through this Lambda's own lambda:Invoke call below. They inherit the root
+# logger's level above, so pin them to WARNING regardless of LOG_LEVEL; this
+# module's own logger.* calls never log the secret, only the AWS SDK's did.
+for _noisy_logger in ("boto3", "botocore", "urllib3"):
+    logging.getLogger(_noisy_logger).setLevel(logging.WARNING)
+
 # Names of the existing enrollment Lambdas to invoke (kept unchanged).
 FN_ENROLL_BEGIN = os.environ.get("FN_ENROLL_BEGIN", "dev-mfa-enroll-begin")
 FN_ENROLL_CONFIRM = os.environ.get("FN_ENROLL_CONFIRM", "dev-mfa-enroll-confirm")

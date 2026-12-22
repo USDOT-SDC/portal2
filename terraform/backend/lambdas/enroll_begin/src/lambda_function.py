@@ -12,6 +12,13 @@ import segno
 logger = logging.getLogger()
 logger.setLevel(os.environ.get("LOG_LEVEL", "INFO"))
 
+# boto3/botocore log full request parameters and response bodies at DEBUG --
+# including the totp_secret this Lambda just wrote. They inherit the root
+# logger's level above, so pin them to WARNING regardless of LOG_LEVEL; this
+# module's own logger.* calls never log the secret, only the AWS SDK's did.
+for _noisy_logger in ("boto3", "botocore", "urllib3"):
+    logging.getLogger(_noisy_logger).setLevel(logging.WARNING)
+
 dynamodb = boto3.resource(
     "dynamodb",
     region_name=os.environ["AWS_REGION"],

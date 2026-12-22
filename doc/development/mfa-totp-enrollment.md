@@ -7,6 +7,9 @@ secret. The Lambda that **checks** a TOTP code at workstation sign-in, and
 the Windows credential provider that calls it, live in the **mfa** repo; see
 [mfa/doc/development/totp-authentication.md](../../../mfa/doc/development/totp-authentication.md).
 
+> A security review of this transition found open issues on both sides; see
+> [mfa-totp-security-findings.md](mfa-totp-security-findings.md).
+
 ## What changed
 
 Workstation sign-in moved from login.gov-based verification to a TOTP (RFC
