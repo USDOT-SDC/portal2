@@ -137,7 +137,7 @@ echo_to_log "chown/chcon the Tomcat dir: Done!"
 echo_to_log "Creating Guacamole Client property file:..."
 mkdir -p $GUACAMOLE_HOME
 cat <<EOF >$GUACAMOLE_HOME/guacamole.properties
-guacd-hostname: localhost
+guacd-hostname: 127.0.0.1
 guacd-port: 4822
 guacd-ssl: false
 
@@ -181,16 +181,19 @@ aws s3 cp s3://${terraform_bucket}/${mysql_connector_key} $MYSQL_CONNECTOR_PATH.
 echo_to_log "Installing Guacamole extensions and MySQL Connector: Done!"
 
 echo_to_log "Creating guacd conf file:..."
-cat <<EOF >$GUACAMOLE_HOME/guacd.conf
+# guacd only reads /etc/guacamole/guacd.conf. Bind to IPv4 explicitly: "localhost" resolves to ::1 first,
+# but Tomcat's Java connects to 127.0.0.1.
+mkdir -p /etc/guacamole
+cat <<EOF >/etc/guacamole/guacd.conf
 [server]
-bind_host = localhost
+bind_host = 127.0.0.1
 bind_port = 4822
 
 [daemon]
 log_level = ${guacd_log_level}
 EOF
 echo === === === === guacd.conf === === === ===
-cat $GUACAMOLE_HOME/guacd.conf
+cat /etc/guacamole/guacd.conf
 echo === === === === guacd.conf === === === ===
 echo_to_log "Creating guacd conf file: Done!"
 

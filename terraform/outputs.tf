@@ -14,6 +14,7 @@ output "backend" {
     }
     api_gateway_deployment_hash_map = module.be.api_gateway_deployment_hash_map
     cognito                         = module.be.cognito
+    mfa_totp_table                  = module.be.mfa_totp_table
   }
 }
 
