@@ -280,6 +280,15 @@ module "cognito" {
   }
 }
 
+module "ddb_crud" {
+  module_name   = "API, DynamoDB CRUD"
+  module_slug   = "api-ddb-crud"
+  source        = "./ddb_crud"
+  common        = var.common
+  rest_api      = aws_api_gateway_rest_api.portal
+  authorizer_id = aws_api_gateway_authorizer.portal.id
+}
+
 module "lambda_cognito_layer" {
   module_name = "Lambda Layer, lambda_cognito_layer"
   module_slug = "layer-lambda-cognito-layer"
