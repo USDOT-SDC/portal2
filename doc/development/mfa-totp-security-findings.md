@@ -1,7 +1,7 @@
 # MFA/TOTP transition: security findings (portal2 side)
 
-**Status as of 2026-12-22:** the High finding below has been fixed; the
-Critical and Low findings are still open. These were found during a
+**Status as of 2026-12-23:** the Critical and High findings below have been
+fixed; the Low finding (CORS preflight) is an accepted risk. These were found during a
 security review of the login.gov→TOTP transition described in
 [mfa-totp-enrollment.md](mfa-totp-enrollment.md). Findings whose root cause is
 in the mfa repo (not portal2) are tracked in
@@ -11,6 +11,13 @@ instead; this document covers only portal2-side findings.
 ## Critical
 
 ### Any authenticated portal user can read or overwrite any user's TOTP secret
+
+**Status: fixed (module removed).** The `ddb_crud` module had no known caller
+in either repo, so it was deleted: the endpoint, its Lambda and its IAM role.
+The fix takes effect once portal2 is applied. The broader `portal_lambdas`
+role still has `dynamodb:*` on all resources, so an explicit `Deny` on the
+TOTP table there remains worthwhile hardening. The description below is of
+the code before removal.
 
 **Where:** `terraform/backend/ddb_crud/src/lambda_function.py:18-19`, `terraform/backend/ddb_crud/iam.tf:60,64`
 
