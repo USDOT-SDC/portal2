@@ -108,7 +108,7 @@ locals {
   # api_gateway_deployment_list = module.api["hello_world"].deployment_hash
   modules_deployment_hash_map = { for k, v in local.api_resources : k => module.api[k].deployment_hash }
   other_deployment_hash_map = {
-    ddb_crud = module.ddb_crud.deployment_hash
+    # ddb_crud = module.ddb_crud.deployment_hash
     mfa_enroll = sha1(
       jsonencode(
         {
