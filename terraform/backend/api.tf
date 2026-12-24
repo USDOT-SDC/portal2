@@ -108,7 +108,21 @@ locals {
   # api_gateway_deployment_list = module.api["hello_world"].deployment_hash
   modules_deployment_hash_map = { for k, v in local.api_resources : k => module.api[k].deployment_hash }
   other_deployment_hash_map = {
-    ddb_crud = module.ddb_crud.deployment_hash
+    # ddb_crud = module.ddb_crud.deployment_hash
+    mfa_enroll = sha1(
+      jsonencode(
+        {
+          r   = aws_api_gateway_resource.mfa_enroll_route,
+          m   = aws_api_gateway_method.mfa_enroll_post,
+          i   = aws_api_gateway_integration.mfa_enroll_post,
+          mr  = aws_api_gateway_method_response.mfa_enroll_post,
+          om  = aws_api_gateway_method.mfa_enroll_options,
+          oi  = aws_api_gateway_integration.mfa_enroll_options,
+          omr = aws_api_gateway_method_response.mfa_enroll_options,
+          oir = aws_api_gateway_integration_response.mfa_enroll_options,
+        }
+      )
+    )
     health = sha1(
       jsonencode(
         {

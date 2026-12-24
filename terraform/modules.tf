@@ -23,6 +23,8 @@ module "fe" {
     }
     cognito = module.be.cognito
   }
-  # Host and path only (no scheme), matching the other resource_urls.
-  mfa_enroll_api_url = trimprefix(data.terraform_remote_state.mfa.outputs.enroll_api_url, "https://")
+  # Host and path only (no scheme), matching the other resource_urls. The
+  # enrollment routes live on this portal's own API Gateway (see
+  # backend/mfa_api.tf), not a separate one in the mfa repo.
+  mfa_enroll_api_url = "${module.be.resource_urls.portal_api}/mfa/enroll"
 }
